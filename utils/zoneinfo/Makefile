@@ -9,24 +9,24 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=zoneinfo
-PKG_VERSION:=2026d
+PKG_VERSION:=2026f
 PKG_RELEASE:=1
 
 #As i couldn't find real license used "Public Domain"
-#as referense to http://www.iana.org/time-zones/repository/tz-link.html
-PKG_LICENSE:=Public-Domain
+#as reference to https://data.iana.org/time-zones/tz-link.html
+PKG_LICENSE:=Unlicense
 
 PKG_SOURCE:=tzdata$(PKG_VERSION).tar.gz
 PKG_SOURCE_CODE:=tzcode$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://www.iana.org/time-zones/repository/releases
-PKG_HASH:=0cb2aa8e333c3dc049badc42a0c61f21987b8cd44e107fa900bad764aacc7767
+PKG_SOURCE_URL:=https://data.iana.org/time-zones/releases
+PKG_HASH:=01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d
 
 include $(INCLUDE_DIR)/package.mk
 
 define Download/tzcode
    FILE=$(PKG_SOURCE_CODE)
    URL=$(PKG_SOURCE_URL)
-   HASH:=2f5c9f7fe29e6b8cb863583667884b8ce17b0a485355a054b591c6bdfcd81791
+   HASH:=5a18da01393679ef2559214dc687563f7f3d05691f6f58b7fbc0166f3e796cd6
 endef
 
 $(eval $(call Download,tzcode))
